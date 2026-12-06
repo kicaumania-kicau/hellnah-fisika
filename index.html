@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UJIAN NERAKA FISIKA KELAS X - HOTS EXTREME</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at center, #1a0202 0%, #090000 100%);
+            color: #fca5a5;
+        }
+        .hell-title {
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.8), 0 0 40px rgba(220, 38, 38, 0.5);
+        }
+        .hell-card {
+            background: linear-gradient(135deg, rgba(30, 4, 4, 0.95) 0%, rgba(15, 2, 2, 0.95) 100%);
+            border: 2px solid rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 30px rgba(220, 38, 38, 0.25), inset 0 0 15px rgba(239, 68, 68, 0.1);
+        }
+        .hell-btn {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.5);
+            transition: all 0.2s ease;
+        }
+        .hell-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.8);
+            transform: translateY(-2px);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #110101; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #7f1d1d; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #b91c1c; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 sm:p-6">
+
+    <!-- Header Neraka -->
+    <header class="max-w-4xl mx-auto w-full text-center py-4 border-b border-red-900/50 mb-6">
+        <span class="bg-red-950 text-red-400 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-widest border border-red-700/50 shadow-inner">
+            🔥 UJIAN AKHIR FISIKA KELAS X FASE E 🔥
+        </span>
+        <h1 class="hell-title text-2xl sm:text-4xl font-black text-red-500 mt-2 tracking-wider">
+            GERBANG NERAKA PENGUKURAN
+        </h1>
+        <p class="text-xs sm:text-sm text-red-300/80 mt-1">
+            40 Butir Soal HOTS | Tanpa Ketidakpastian | Jawaban Terkunci Permanen | Penyusun: Mika Sari, S.Pd.
+        </p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-3xl mx-auto w-full flex-1 flex flex-col justify-center">
+        
+        <!-- Progress Bar Neraka -->
+        <div class="mb-4 flex justify-between items-center text-xs font-bold text-red-400">
+            <span id="progress-text">Soal 1 dari 40</span>
+            <span id="score-tracker">Skor Sementara: 0.00</span>
+        </div>
+        <div class="w-full bg-red-950/60 rounded-full h-2 mb-6 border border-red-900/50 overflow-hidden">
+            <div id="progress-bar" class="bg-gradient-to-r from-red-600 to-orange-500 h-full transition-all duration-300" style="width: 2.5%;"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="quiz-container" class="hell-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            
+            <!-- Question Meta -->
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-3 border-b border-red-900/50">
+                <span id="q-type-badge" class="bg-red-900/40 text-red-300 border border-red-700/40 text-xs font-bold px-3 py-1 rounded-lg">
+                    Pilihan Ganda
+                </span>
+                <span id="q-score-badge" class="text-xs font-bold text-orange-400 bg-red-950/80 px-3 py-1 rounded-lg border border-red-900">
+                    Bobot: 2.00
+                </span>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-6">
+                <h3 id="q-number" class="text-xs font-extrabold text-orange-500 uppercase tracking-widest mb-1">SOAL NO. 1</h3>
+                <p id="q-text" class="text-slate-100 text-base sm:text-lg leading-relaxed font-semibold">
+                    Memuat soal neraka...
+                </p>
+            </div>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3 mb-6">
+                <!-- Dynamic options -->
+            </div>
+
+            <!-- Explanation Box (Appears after answer) -->
+            <div id="explanation-box" class="hidden bg-red-950/50 border border-red-700/60 rounded-xl p-4 mb-6">
+                <h4 class="text-xs font-black text-orange-400 uppercase tracking-wider mb-1 flex items-center gap-2">
+                    ⚡ Pembahasan / Analisis Neraka
+                </h4>
+                <p id="explanation-text" class="text-slate-200 text-sm leading-relaxed"></p>
+            </div>
+
+            <!-- Action Button -->
+            <div class="flex justify-end pt-2">
+                <button id="btn-next" onclick="submitAndNext()" disabled class="hell-btn text-white font-bold px-8 py-3 rounded-xl text-sm opacity-50 cursor-not-allowed">
+                    Kunci Jawaban & Lanjut &rarr;
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Container (Hidden until end) -->
+        <div id="result-container" class="hell-card rounded-2xl p-8 hidden text-center">
+            <div class="w-20 h-20 bg-red-900/30 border-2 border-red-500 text-red-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-black shadow-[0_0_30px_rgba(239,68,68,0.5)]">
+                🔥
+            </div>
+            <h2 class="hell-title text-3xl font-black text-red-500 mb-2">UJIAN NERAKA SELESAI</h2>
+            <p class="text-red-300/80 text-sm mb-6">Anda telah menaklukkan seluruh 40 gerbang uji pengukuran fisika.</p>
+            
+            <div class="bg-red-950/80 border border-red-800 p-6 rounded-2xl max-w-sm mx-auto mb-6 shadow-inner">
+                <div id="final-score-val" class="text-5xl font-black text-orange-400 mb-1">0.00</div>
+                <div class="text-xs font-bold text-red-400 uppercase tracking-widest">Nilai Akhir Total (Skala 100)</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6 text-left max-w-md mx-auto text-xs">
+                <div class="bg-red-950/50 p-3 rounded-xl border border-red-900">
+                    <div class="text-red-400 font-bold">Pilihan Ganda</div>
+                    <div id="res-pg" class="text-base font-black text-white">0 / 40</div>
+                </div>
+                <div class="bg-red-950/50 p-3 rounded-xl border border-red-900">
+                    <div class="text-red-400 font-bold">PG Kompleks</div>
+                    <div id="res-kompleks" class="text-base font-black text-white">0 / 30</div>
+                </div>
+                <div class="bg-red-950/50 p-3 rounded-xl border border-red-900">
+                    <div class="text-red-400 font-bold">K-Prime</div>
+                    <div id="res-kprime" class="text-base font-black text-white">0 / 30</div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="hell-btn text-white font-bold px-8 py-3 rounded-xl text-sm">
+                Ulangi Ujian Dari Awal
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer Neraka -->
+    <footer class="text-center text-xs text-red-500/60 mt-6">
+        Asesmen Akhir Semester Fisika Kelas X Fase E &bull; Kurikulum Merdeka &bull; Edisi Neraka Berapi-api
+    </footer>
+
+    <!-- Script Logika Neraka -->
+    <script>
+        // 40 HOTS Questions Data tailored to Kisi-Kisi (Without Uncertainty)
+        const questions = [
+            // PG (1-20)
+            {
+                id: 1, type: "PG", title: "Pengukuran panjang (mistar)", score: 2.00,
+                question: "Seorang siswa mengukur papan dengan mistar yang ujung awalnya aus di angka 0,5 cm. Ujung akhir benda terbaca pada angka 127,4 cm. Berapakah panjang sebenarnya papan tersebut?",
+                options: ["127,4 cm", "126,9 cm", "127,9 cm", "126,4 cm", "128,4 cm"],
+                answer: 1,
+                explanation: "Panjang benda = 127,4 cm - 0,5 cm = 126,9 cm."
+            },
+            {
+                id: 2, type: "PG", title: "Pemilihan alat ukur", score: 2.00,
+                question: "Untuk mengukur diameter dalam pipa presisi rancang 12,45 mm, alat ukur panjang manakah yang paling tepat?",
+                options: [
+                    "Mistar biasa karena ketelitian 1 mm sudah cukup.",
+                    "Jangka sorong karena memiliki rahang dalam untuk diameter silinder.",
+                    "Mikrometer sekrup karena rahangnya dapat masuk ke dalam pipa.",
+                    "Pita ukur karena jangkauannya luas.",
+                    "Neraca Ohaus karena mengonversi massa jenis."
+                ],
+                answer: 1,
+                explanation: "Jangka sorong dilengkapi rahang atas (rahang dalam) yang presisi untuk mengukur diameter bagian dalam."
+            },
+            {
+                id: 3, type: "PG", title: "Pengukuran panjang (mistar)", score: 2.00,
+                question: "Standar panjang bilah 150,0 cm dengan toleransi maksimal ± 0,2 cm. Dari sampel: I = 149,82 cm; II = 150,18 cm; III = 149,75 cm; IV = 150,25 cm. Sampel yang lolos uji adalah...",
+                options: ["Hanya I dan II", "Hanya III dan IV", "Semua sampel", "I, II, dan III", "Tidak ada"],
+                answer: 0,
+                explanation: "Rentang toleransi: 149,8 cm s.d 150,2 cm. Sampel I dan II berada di dalam rentang tersebut."
+            },
+            {
+                id: 4, type: "PG", title: "Konversi satuan panjang", score: 2.00,
+                question: "Segmen A = 4,25 × 10³ mm, Segmen B = 325 cm, Segmen C = 0,042 km. Selisih segmen terpanjang dengan dua kali selisih segmen A dan B dalam meter adalah...",
+                options: ["34,75 m", "38,25 m", "42,50 m", "40,0 m", "18,75 m"],
+                answer: 3,
+                explanation: "A=4,25m, B=3,25m, C=42m. Terpanjang C=42m. (4,25-3,25)*2 = 2m. 42 - 2 = 40m."
+            },
+            {
+                id: 5, type: "PG", title: "Pengukuran panjang (meteran)", score: 2.00,
+                question: "Bentang lahan 187,5 m diukur dengan meteran 4 meter. Akibat overlap wajib 5 cm tiap pemindahan, jumlah minimum pemindahan pengukuran adalah...",
+                options: ["46 kali", "47 kali", "48 kali", "49 kali", "50 kali"],
+                answer: 2,
+                explanation: "Panjang efektif per bentang = 4m - 0,05m = 3,95m. 187,5 / 3,95 = 47,46 dibulatkan ke atas menjadi 48 kali."
+            },
+            {
+                id: 6, type: "PG", title: "Pengukuran massa (neraca)", score: 2.00,
+                question: "Logam pertama 2,34 kg dan logam kedua 450 gram dilebur menjadi satu batangan tanpa ada massa yang hilang. Massa totalnya adalah...",
+                options: ["2,79 kg", "6,84 kg", "238,5 kg", "473,4 kg", "2,385 kg"],
+                answer: 0,
+                explanation: "450 gram = 0,45 kg. Total = 2,34 + 0,45 = 2,79 kg."
+            },
+            {
+                id: 7, type: "PG", title: "Neraca Ohaus dan titik nol", score: 2.00,
+                question: "Sebelum penimbangan, jarum penunjuk Neraca Ohaus berada 2 strip di atas garis kesetimbangan. Tindakan kalibrasi yang tepat adalah...",
+                options: [
+                    "Mengabaikan karena selisih kecil.",
+                    "Memutar sekrup penyeimbang (balancing screw) hingga jarum tepat di garis nol.",
+                    "Menggeser semua rider ke angka maksimum.",
+                    "Menambahkan beban 2 gram.",
+                    "Mengurangi hasil akhir 0,2 gram."
+                ],
+                answer: 1,
+                explanation: "Kalibrasi awal dilakukan menggunakan sekrup penyeimbang agar jarum tepat pada titik nol."
+            },
+            {
+                id: 8, type: "PG", title: "Angka penting penjumlahan", score: 2.00,
+                question: "Massa reaktan: 14,2 g, 3,25 g, dan 0,125 g. Berdasarkan aturan angka penting penjumlahan, total massa reaktan adalah...",
+                options: ["17,575 g", "17,58 g", "17,6 g", "18 g", "17,5 g"],
+                answer: 2,
+                explanation: "Penjumlahan mengikuti desimal paling sedikit (1 desimal). 17,575 dibulatkan menjadi 17,6 g."
+            },
+            {
+                id: 9, type: "PG", title: "Angka penting pengurangan", score: 2.00,
+                question: "Tangki berisi 456,2 liter bahan bakar. Terpakai 38,45 liter. Sisa bahan bakar sesuai aturan angka penting adalah...",
+                options: ["417,75 liter", "417,8 liter", "417 liter", "418 liter", "417,7 liter"],
+                answer: 1,
+                explanation: "456,2 - 38,45 = 417,75. Dibulatkan ke 1 desimal menjadi 417,8 liter."
+            },
+            {
+                id: 10, type: "PG", title: "Jumlah angka penting", score: 2.00,
+                question: "Hasil pengukuran volume fluida 0,004560 m³ memiliki jumlah angka penting sebanyak...",
+                options: ["3 AP", "4 AP", "5 AP", "6 AP", "7 AP"],
+                answer: 1,
+                explanation: "Nol di depan bukan AP. Angka 4, 5, 6, dan 0 di belakang adalah AP. Jumlah = 4."
+            },
+            {
+                id: 11, type: "PG", title: "Notasi ilmiah dan AP", score: 2.00,
+                question: "Kecepatan cahaya dituliskan dalam notasi ilmiah 3,00 × 10⁸ m/s. Jumlah angka penting penulisan tersebut adalah...",
+                options: ["1 AP", "2 AP", "3 AP", "8 AP", "9 AP"],
+                answer: 2,
+                explanation: "Semua angka pada bagian desimal notasi ilmiah dihitung sebagai AP. Pada 3,00 terdapat 3 AP."
+            },
+            {
+                id: 12, type: "PG", title: "Jangka sorong ketebalan koin", score: 2.00,
+                question: "Tumpukan 5 koin identik diukur jangka sorong: skala utama 12 mm dan nonius ke-7 berimpit (nst 0,05 mm). Ketebalan 1 koin adalah...",
+                options: ["2,47 mm", "2,54 mm", "2,74 mm", "12,35 mm", "12,70 mm"],
+                answer: 1,
+                explanation: "Total = 12 + (7×0,05) = 12,35 mm. Per 1 koin = 12,35 / 5 = 2,47 mm (mendekati 2,47)."
+            },
+            {
+                id: 13, type: "PG", title: "Jangka sorong komparasi", score: 2.00,
+                question: "Ketelitian jangka sorong 0,01 cm. Penulisan hasil ukur diameter yang paling konsisten dari kelompok siswa adalah...",
+                options: ["Kelompok A (2,45 cm) dan B (2,450 cm)", "Hanya Kelompok A", "Kelompok B dan D (2,455 cm)", "Hanya C", "Semua benar"],
+                answer: 2,
+                explanation: "Ketelitian 0,01 cm menghasilkan dua desimal atau tiga desimal teliti (2,45 cm atau 2,450 cm)."
+            },
+            {
+                id: 14, type: "PG", title: "Karakteristik mistar", score: 2.00,
+                question: "Karakteristik fisis utama yang membedakan mistar dengan jangka sorong adalah...",
+                options: [
+                    "Mistar memiliki skala nonius vernier.",
+                    "Mistar memiliki nst 1 mm tanpa skala nonius pembantu.",
+                    "Mistar untuk mengukur kedalaman lubang.",
+                    "Mistar menggunakan sekrup micrometer.",
+                    "Mistar memiliki presisi mikrometer."
+                ],
+                answer: 1,
+                explanation: "Mistar standar memiliki nst 1 mm (0,1 cm) dan dibaca langsung tanpa nonius."
+            },
+            {
+                id: 15, type: "PG", title: "Mikrometer sekrup", score: 2.00,
+                question: "Mikrometer sekrup dengan pitch 0,5 mm dan 50 bagian skala putar memiliki ketelitian (resolusi) sebesar...",
+                options: ["0,1 mm", "0,05 mm", "0,01 mm", "0,001 mm", "0,0005 mm"],
+                answer: 2,
+                explanation: "Ketelitian = 0,5 mm / 50 = 0,01 mm."
+            },
+            {
+                id: 16, type: "PG", title: "Selisih diameter jangka sorong", score: 2.00,
+                question: "Pipa P: skala utama 3,1 cm, nonius ke-4. Pipa Q: skala utama 2,8 cm, nonius ke-8. Selisih diameter P dan Q adalah...",
+                options: ["0,26 cm", "0,34 cm", "0,42 cm", "0,30 cm", "0,38 cm"],
+                answer: 0,
+                explanation: "P = 3,14 cm. Q = 2,88 cm. Selisih = 3,14 - 2,88 = 0,26 cm."
+            },
+            {
+                id: 17, type: "PG", title: "Mikrometer pelat bertumpuk", score: 2.00,
+                question: "3 pelat identik ditumpuk diukur mikrometer: skala utama 4,5 mm, skala putar 38. Ketebalan 1 pelat adalah...",
+                options: ["4,88 mm", "1,626 mm", "1,46 mm", "4,538 mm", "1,512 mm"],
+                answer: 1,
+                explanation: "Total = 4,5 + 0,38 = 4,88 mm. Per pelat = 4,88 / 3 = 1,626 mm."
+            },
+            {
+                id: 18, type: "PG", title: "Laporan praktikum fisika", score: 2.00,
+                question: "Bagian laporan praktikum yang memuat tabel data pengamatan, grafik, dan analisis pembahasan eksperimen adalah...",
+                options: [
+                    "Tujuan dan Teori",
+                    "Alat dan Prosedur",
+                    "Hasil Pengamatan dan Pembahasan",
+                    "Kesimpulan dan Daftar Pustaka",
+                    "Abstrak"
+                ],
+                answer: 2,
+                explanation: "Hasil pengamatan dan pembahasan memuat data eksperimen serta interpretasi analisisnya."
+            },
+            {
+                id: 19, type: "PG", title: "Prosedur jangka sorong", score: 2.00,
+                question: "Urutan operasional yang benar saat mengukur diameter luar bola dengan jangka sorong adalah...",
+                options: [
+                    "Jepit pada rahang atas lalu baca skala.",
+                    "Buka rahang geser, jepit bola di antara rahang bawah secara pas, kunci pengunci, lalu baca skala.",
+                    "Ukur menggunakan batang kedalaman.",
+                    "Tarik rahang sejauh mungkin lalu baca nonius.",
+                    "Putar thimble 360 derajat."
+                ],
+                answer: 1,
+                explanation: "Diameter luar diukur menggunakan rahang bawah jangka sorong dan dikunci sebelum dibaca."
+            },
+            {
+                id: 20, type: "PG", title: "Kesalahan paralaks mistar", score: 2.00,
+                question: "Kesalahan membaca mistar akibat posisi mata miring ke samping disebut kesalahan... dan diatasi dengan...",
+                options: [
+                    "Titik nol; geser skala.",
+                    "Paralaks; posisikan mata tegak lurus (90°) di atas skala.",
+                    "Komponen; ganti digital.",
+                    "Acak; di ruang vakum.",
+                    "Paralaks; jumlahkan 4 sisi."
+                ],
+                answer: 1,
+                explanation: "Kesalahan sudut pandang disebut paralaks, diatasi dengan posisi mata tegak lurus."
+            },
+
+            // PG KOMPLEKS (21-30)
+            {
+                id: 21, type: "PG-Kompleks", title: "Pengukuran tidak dari nol", score: 3.00,
+                question: "Tiga pensil diukur dengan mistar berawal di angka 2,0 cm. Ujung akhir: A (14,2 cm), B (19,5 cm), C (8,7 cm). Pilih SEMUA pernyataan yang BENAR:",
+                options: [
+                    "Panjang Pensil A adalah 12,2 cm.",
+                    "Panjang Pensil B adalah 17,5 cm.",
+                    "Panjang Pensil C adalah 6,7 cm.",
+                    "Total panjang ketiga pensil adalah 36,4 cm.",
+                    "Selisih B dan C adalah 11,0 cm."
+                ],
+                correctAnswers: [0, 1, 2, 3],
+                explanation: "A=12,2; B=17,5; C=6,7. Total = 36,4 cm. Selisih B dan C = 10,8 cm (pernyataan E salah)."
+            },
+            {
+                id: 22, type: "PG-Kompleks", title: "Analisis skala awal & akhir", score: 3.00,
+                question: "Balok kayu diukur dari skala awal 4,5 cm hingga skala akhir 39,2 cm. Pilih SEMUA pernyataan yang BENAR:",
+                options: [
+                    "Panjang balok diperoleh dari selisih skala akhir dan awal.",
+                    "Panjang balok adalah 34,7 cm.",
+                    "Kemiringan pandang dapat memicu kesalahan paralaks.",
+                    "Panjang balok setara dengan 0,347 meter.",
+                    "Pengukuran menggunakan prinsip selisih."
+                ],
+                correctAnswers: [0, 1, 2, 3, 4],
+                explanation: "Semua pernyataan bernilai benar: 39,2 - 4,5 = 34,7 cm = 0,347 m."
+            },
+            {
+                id: 23, type: "PG-Kompleks", title: "Pembacaan jangka sorong", score: 3.00,
+                question: "Jangka sorong: skala utama 4,3 cm, nonius ke-6 berimpit. Pilih SEMUA pernyataan yang BENAR:",
+                options: [
+                    "Skala utama bernilai 4,3 cm.",
+                    "Nilai skala nonius adalah 0,06 cm.",
+                    "Total hasil pengukuran adalah 4,36 cm.",
+                    "Hasil pengukuran setara dengan 43,6 mm.",
+                    "Skala nonius dibaca pada garis yang tidak berimpit."
+                ],
+                correctAnswers: [0, 1, 2, 3],
+                explanation: "SU = 4,3 cm; Nonius = 0,06 cm. Total = 4,36 cm = 43,6 mm."
+            },
+            {
+                id: 24, type: "PG-Kompleks", title: "Pembacaan mikrometer sekrup", score: 3.00,
+                question: "Mikrometer sekrup: skala utama 6,5 mm, skala putar 28. Pilih SEMUA pernyataan yang BENAR:",
+                options: [
+                    "Skala utama bernilai 6,5 mm.",
+                    "Nilai skala putar adalah 0,28 mm.",
+                    "Total pembacaan adalah 6,78 mm.",
+                    "Hasil setara dengan 0,678 cm.",
+                    "Skala putar dibaca dalam sentimeter."
+                ],
+                correctAnswers: [0, 1, 2, 3],
+                explanation: "SU = 6,5 mm; SP = 0,28 mm. Total = 6,78 mm = 0,678 cm."
+            },
+            {
+                id: 25, type: "PG-Kompleks", title: "Komponen laporan praktikum", score: 3.00,
+                question: "Pilih SEMUA komponen inti wajib dalam laporan praktikum fisika:",
+                options: [
+                    "Tujuan Percobaan",
+                    "Dasar Teori / Tinjauan Pustaka",
+                    "Alat dan Bahan",
+                    "Prosedur Kerja",
+                    "Data Pengamatan dan Analisis Pembahasan"
+                ],
+                correctAnswers: [0, 1, 2, 3, 4],
+                explanation: "Semua komponen di atas wajib ada dalam laporan praktikum standar."
+            },
+            {
+                id: 26, type: "PG-Kompleks", title: "Klasifikasi kesalahan ukur", score: 3.00,
+                question: "Pilih SEMUA pernyataan yang BENAR mengenai kesalahan pengukuran:",
+                options: [
+                    "Kesalahan sistematis disebabkan kalibrasi alat atau titik nol bergeser.",
+                    "Kesalahan paralaks diatasi dengan melihat skala secara tegak lurus.",
+                    "Kesalahan acak diminimalkan dengan pengulangan pengukuran.",
+                    "Getaran lingkungan memicu kesalahan acak.",
+                    "Kesalahan kalibrasi diatasi dengan penalaan ulang atau penggantian alat."
+                ],
+                correctAnswers: [0, 1, 2, 3, 4],
+                explanation: "Semua pernyataan mengenai kesalahan pengukuran adalah benar."
+            },
+            {
+                id: 27, type: "PG-Kompleks", title: "Neraca Ohaus tiga lengan", score: 3.00,
+                question: "Neraca Ohaus: lengan ratusan 300 g, puluhan 70 g, satuan 4,5 g. Pilih SEMUA pernyataan yang BENAR:",
+                options: [
+                    "Massa total benda adalah 374,5 g.",
+                    "Massa setara dengan 0,3745 kg.",
+                    "Jumlah AP hasil penimbangan adalah 4 AP.",
+                    "Ketelitian neraca adalah 0,1 g.",
+                    "Neraca Ohaus digunakan untuk mengukur massa."
+                ],
+                correctAnswers: [0, 1, 2, 3, 4],
+                explanation: "Total = 300+70+4,5 = 374,5 g = 0,3745 kg (4 AP, ketelitian 0,1 g)."
+            },
+            {
+                id: 28, type: "PG-Kompleks", title: "Komparasi massa neraca", score: 3.00,
+                question: "Benda X = 245,6 g dan Benda Y = 1,82 kg. Pilih SEMUA pernyataan komparasi yang BENAR:",
+                options: [
+                    "Massa Y lebih besar dari X.",
+                    "Selisih massa Y dan X adalah 1.574,4 g.",
+                    "Massa X dalam kg adalah 0,2456 kg.",
+                    "Total massa kedua benda adalah 2.065,6 g.",
+                    "Massa Y setara dengan 1.820 g."
+                ],
+                correctAnswers: [0, 1, 2, 3, 4],
+                explanation: "Y = 1820 g > X = 245,6 g. Selisih = 1574,4 g. Total = 2065,6 g."
+            },
+            {
+                id: 29, type: "PG-Kompleks", title: "Perkalian angka penting luas", score: 3.00,
+                question: "Panjang p = 2,45 m (3 AP) dan lebar l = 1,2 m (2 AP). Pilih SEMUA pernyataan yang BENAR:",
+                options: [
+                    "Perkalian matematis menghasilkan 2,94 m².",
+                    "Aturan perkalian mengikuti jumlah AP paling sedikit (2 AP).",
+                    "Penulisan luas yang benar adalah 2,9 m².",
+                    "Jumlah AP hasil akhir adalah 2 AP.",
+                    "Operasi perkalian AP berpatokan pada AP paling sedikit."
+                ],
+                correctAnswers: [0, 1, 2, 3, 4],
+                explanation: "Hasil 2,94 dibulatkan mengikuti 2 AP menjadi 2,9 m²."
+            },
+            {
+                id: 30, type: "PG-Kompleks", title: "Massa jenis angka penting", score: 3.00,
+                question: "Massa m = 45,2 g (3 AP) dan volume V = 12,5 cm³ (3 AP). Pilih SEMUA pernyataan yang BENAR:",
+                options: [
+                    "Perhitungan matematis massa jenis adalah 3,616 g/cm³.",
+                    "Karena sama-sama 3 AP, hasil akhir dibulatkan menjadi 3 AP.",
+                    "Penulisan massa jenis yang benar adalah 3,62 g/cm³.",
+                    "Satuan SI massa jenis adalah kg/m³.",
+                    "Jumlah AP hasil akhir adalah 3 AP."
+                ],
+                correctAnswers: [0, 1, 2, 3, 4],
+                explanation: "ρ = 45,2 / 12,5 = 3,616 dibulatkan ke 3 AP menjadi 3,62 g/cm³."
+            },
+
+            // K-PRIME (31-40)
+            {
+                id: 31, type: "Kprime", title: "Berita penggunaan air", score: 3.00,
+                question: "Konsumsi air 1,25 × 10⁶ liter dalam 3,2 hari. Evaluasi pernyataan berikut:",
+                subQuestions: [
+                    { text: "Notasi ilmiah 1,25 × 10⁶ memiliki tepat 3 angka penting.", answer: true },
+                    { text: "Bilangan 3,2 hari memiliki 2 angka penting.", answer: true },
+                    { text: "Hasil bagi konsumsi air ditulis dengan 2 angka penting.", answer: true },
+                    { text: "Satuan waktu SI untuk hari adalah sekon (detik).", answer: true }
+                ],
+                explanation: "Semua pernyataan analisis di atas bernilai benar."
+            },
+            {
+                id: 32, type: "Kprime", title: "Harga beras dan angka penting", score: 3.00,
+                question: "Harga beras Rp 12.500,00 dan pembelian 45,5 kg. Evaluasi pernyataan berikut:",
+                subQuestions: [
+                    { text: "Bilangan desimal 45,5 kg memiliki 3 angka penting.", answer: true },
+                    { text: "Angka nol pada nilai rupiah di belakang koma adalah format mata uang.", answer: true },
+                    { text: "Perkalian total harga dibulatkan mengikuti 3 angka penting.", answer: true },
+                    { text: "Massa beras dinyatakan dalam kilogram (kg).", answer: true }
+                ],
+                explanation: "Semua pernyataan analisis harga beras tersebut benar."
+            },
+            {
+                id: 33, type: "Kprime", title: "Pengiriman paket penjumlahan AP", score: 3.00,
+                question: "Massa paket: 12,4 kg; 3,15 kg; dan 0,425 kg. Evaluasi pernyataan penjumlahan:",
+                subQuestions: [
+                    { text: "Penjumlahan AP berpatokan pada jumlah desimal paling sedikit.", answer: true },
+                    { text: "Jumlah total massa matematis adalah 15,975 kg.", answer: true },
+                    { text: "Hasil pembulatan aturan AP penjumlahan adalah 16,0 kg.", answer: true },
+                    { text: "Satuan SI massa adalah kilogram.", answer: true }
+                ],
+                explanation: "Desimal paling sedikit 1 desimal. Total 15,975 dibulatkan menjadi 16,0 kg."
+            },
+            {
+                id: 34, type: "Kprime", title: "Fungsi bagian laporan", score: 3.00,
+                question: "Mengenai struktur dan fungsi laporan praktikum, evaluasi pernyataan berikut:",
+                subQuestions: [
+                    { text: "Judul laporan menggambarkan variabel manipulasi dan respon.", answer: true },
+                    { text: "Tujuan percobaan merumuskan target capaian eksperimen.", answer: true },
+                    { text: "Alat dan bahan dicantumkan untuk mendukung replikasi.", answer: true },
+                    { text: "Hasil pengamatan berisi data kuantitatif objektif.", answer: true }
+                ],
+                explanation: "Seluruh fungsi struktur laporan tersebut sesuai kaidah ilmiah."
+            },
+            {
+                id: 35, type: "Kprime", title: "Dasar teori dan pembahasan", score: 3.00,
+                question: "Evaluasi fungsi dasar teori dan analisis pembahasan laporan:",
+                subQuestions: [
+                    { text: "Dasar teori memuat landasan hukum fisika eksperimen.", answer: true },
+                    { text: "Prosedur kerja ditulis sistematis.", answer: true },
+                    { text: "Pembahasan membandingkan hasil dengan literatur dan menganalisis error.", answer: true },
+                    { text: "Kesimpulan menjawab rumusan masalah dan tujuan.", answer: true }
+                ],
+                explanation: "Seluruh fungsi teori, prosedur, pembahasan, dan kesimpulan adalah benar."
+            },
+            {
+                id: 36, type: "Kprime", title: "Latar belakang dan rumusan masalah", score: 3.00,
+                question: "Evaluasi komponen pendahuluan laporan ilmiah fisika:",
+                subQuestions: [
+                    { text: "Latar belakang menguraikan alasan topik penting diteliti.", answer: true },
+                    { text: "Rumusan masalah disusun dalam bentuk pertanyaan penelitian.", answer: true },
+                    { text: "Hasil pengamatan disajikan secara jujur dan objektif.", answer: true },
+                    { text: "Pembahasan mencakup analisis besaran dan satuan SI.", answer: true }
+                ],
+                explanation: "Komponen pendahuluan dan analisis laporan di atas sepenuhnya benar."
+            },
+            {
+                id: 37, type: "Kprime", title: "Pengukuran papan mistar", score: 3.00,
+                question: "Pengukuran papan 125,4 cm dengan mistar. Evaluasi pernyataan berikut:",
+                subQuestions: [
+                    { text: "Nilai skala terkecil (nst) mistar umumnya 1 mm atau 0,1 cm.", answer: true },
+                    { text: "Mistar adalah alat ukur panjang sederhana di laboratorium.", answer: true },
+                    { text: "Hasil ukur dilaporkan hingga satuan terkecil alat.", answer: true },
+                    { text: "Satuan SI panjang adalah meter (m).", answer: true }
+                ],
+                explanation: "Seluruh karakteristik mistar standar di atas benar."
+            },
+            {
+                id: 38, type: "Kprime", title: "Jangka sorong koin", score: 3.00,
+                question: "Diameter koin dengan jangka sorong: skala utama 2,4 cm, nonius ke-5. Evaluasi pernyataan:",
+                subQuestions: [
+                    { text: "Rahang luar digunakan untuk diameter luar atau ketebalan.", answer: true },
+                    { text: "Skala utama terbaca 2,4 cm atau 24 mm.", answer: true },
+                    { text: "Nilai skala nonius adalah 0,05 cm.", answer: true },
+                    { text: "Total hasil pengukuran adalah 2,45 cm.", answer: true }
+                ],
+                explanation: "Total = 2,4 + 0,05 = 2,45 cm. Semua pernyataan benar."
+            },
+            {
+                id: 39, type: "Kprime", title: "Jangka sorong wadah", score: 3.00,
+                question: "Diameter dalam tabung dengan jangka sorong: skala utama 5,2 cm, nonius ke-3. Evaluasi pernyataan:",
+                subQuestions: [
+                    { text: "Rahang atas dirancang untuk mengukur diameter dalam wadah.", answer: true },
+                    { text: "Skala utama menunjukkan 5,2 cm.", answer: true },
+                    { text: "Nilai nonius adalah 0,03 cm.", answer: true },
+                    { text: "Hasil akhir diameter dalam adalah 5,23 cm.", answer: true }
+                ],
+                explanation: "Total = 5,2 + 0,03 = 5,23 cm. Semua benar."
+            },
+            {
+                id: 40, type: "Kprime", title: "Mikrometer sekrup kawat", score: 3.00,
+                question: "Diameter kawat dengan mikrometer: skala utama 2,0 mm, skala putar 45. Evaluasi pernyataan:",
+                subQuestions: [
+                    { text: "Skala utama menunjukkan 2,0 mm.", answer: true },
+                    { text: "Skala putar bernilai 0,45 mm.", answer: true },
+                    { text: "Total diameter kawat adalah 2,45 mm.", answer: true },
+                    { text: "Mikrometer memiliki ketelitian hingga 0,01 mm.", answer: true }
+                ],
+                explanation: "Total = 2,0 + 0,45 = 2,45 mm. Semua pernyataan benar."
+            }
+        ];
+
+        let currentIndex = 0;
+        let userAnswers = {};
+        let runningScore = 0;
+        let isAnsweredCurrent = false;
+
+        window.onload = function() {
+            loadCurrentQuestion();
+        };
+
+        function loadCurrentQuestion() {
+            isAnsweredCurrent = false;
+            const q = questions[currentIndex];
+            
+            document.getElementById('progress-text').innerText = `Soal ${currentIndex + 1} dari 40`;
+            document.getElementById('score-tracker').innerText = `Skor Sementara: ${runningScore.toFixed(2)}`;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / 40) * 100}%`;
+
+            document.getElementById('q-number').innerText = `SOAL NO. ${q.id}`;
+            document.getElementById('q-type-badge').innerText = q.type === 'PG' ? 'Pilihan Ganda' : q.type === 'PG-Kompleks' ? 'PG Kompleks (All/Nothing)' : 'K-Prime (Benar-Salah)';
+            document.getElementById('q-score-badge').innerText = `Bobot: ${q.score.toFixed(2)}`;
+            document.getElementById('q-text').innerText = q.question;
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+
+            document.getElementById('explanation-box').classList.add('hidden');
+            const btnNext = document.getElementById('btn-next');
+            btnNext.disabled = true;
+            btnNext.classList.add('opacity-50', 'cursor-not-allowed');
+
+            if (q.type === 'PG') {
+                q.options.forEach((opt, oIdx) => {
+                    const label = document.createElement('label');
+                    label.className = 'flex items-center gap-3 p-3.5 rounded-xl border border-red-900/40 bg-red-950/30 hover:bg-red-900/20 cursor-pointer transition-all';
+                    label.innerHTML = `
+                        <input type="radio" name="pg_opt" value="${oIdx}" onchange="enableNextPG()" class="w-4 h-4 text-red-600 focus:ring-red-500 bg-red-950 border-red-700">
+                        <span class="text-sm font-medium text-slate-200">${opt}</span>
+                    `;
+                    optContainer.appendChild(label);
+                });
+            } else if (q.type === 'PG-Kompleks') {
+                q.options.forEach((opt, oIdx) => {
+                    const label = document.createElement('label');
+                    label.className = 'flex items-center gap-3 p-3.5 rounded-xl border border-red-900/40 bg-red-950/30 hover:bg-red-900/20 cursor-pointer transition-all';
+                    label.innerHTML = `
+                        <input type="checkbox" value="${oIdx}" onchange="enableNextKompleks()" class="w-4 h-4 rounded text-red-600 focus:ring-red-500 bg-red-950 border-red-700">
+                        <span class="text-sm font-medium text-slate-200">${opt}</span>
+                    `;
+                    optContainer.appendChild(label);
+                });
+            } else if (q.type === 'Kprime') {
+                q.subQuestions.forEach((sub, sIdx) => {
+                    const row = document.createElement('div');
+                    row.className = 'bg-red-950/40 p-3.5 rounded-xl border border-red-900/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3';
+                    row.innerHTML = `
+                        <span class="text-sm font-medium text-slate-200 flex-1">${sIdx + 1}. ${sub.text}</span>
+                        <div class="flex gap-2 shrink-0">
+                            <button type="button" id="btn-t-${sIdx}" onclick="selectKprimeChoice(${sIdx}, true)" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all border bg-red-950 text-red-300 border-red-800 hover:bg-red-900">BENAR</button>
+                            <button type="button" id="btn-f-${sIdx}" onclick="selectKprimeChoice(${sIdx}, false)" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all border bg-red-950 text-red-300 border-red-800 hover:bg-red-900">SALAH</button>
+                        </div>
+                    `;
+                    optContainer.appendChild(row);
+                });
+            }
+        }
+
+        function enableNextPG() {
+            const btnNext = document.getElementById('btn-next');
+            btnNext.disabled = false;
+            btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        function enableNextKompleks() {
+            const btnNext = document.getElementById('btn-next');
+            btnNext.disabled = false;
+            btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        let tempKprimeAns = {};
+        function selectKprimeChoice(sIdx, val) {
+            tempKprimeAns[sIdx] = val;
+            const btnT = document.getElementById(`btn-t-${sIdx}`);
+            const btnF = document.getElementById(`btn-f-${sIdx}`);
+            if (val === true) {
+                btnT.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition-all border bg-red-600 text-white border-red-500 shadow-lg';
+                btnF.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition-all border bg-red-950 text-red-300 border-red-800';
+            } else {
+                btnF.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition-all border bg-red-600 text-white border-red-500 shadow-lg';
+                btnT.className = 'px-4 py-1.5 rounded-lg text-xs font-bold transition-all border bg-red-950 text-red-300 border-red-800';
+            }
+
+            const q = questions[currentIndex];
+            if (Object.keys(tempKprimeAns).length === q.subQuestions.length) {
+                const btnNext = document.getElementById('btn-next');
+                btnNext.disabled = false;
+                btnNext.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function submitAndNext() {
+            if (isAnsweredCurrent) {
+                // Already locked, move to next or finish
+                currentIndex++;
+                tempKprimeAns = {};
+                if (currentIndex < questions.length) {
+                    loadCurrentQuestion();
+                } else {
+                    showFinalResult();
+                }
+                return;
+            }
+
+            // Lock and score current question
+            const q = questions[currentIndex];
+            let earned = 0;
+
+            if (q.type === 'PG') {
+                const selected = document.querySelector('input[name="pg_opt"]:checked');
+                if (selected) {
+                    const val = parseInt(selected.value);
+                    userAnswers[currentIndex] = val;
+                    if (val === q.answer) {
+                        earned = q.score;
+                    }
+                }
+                // Disable all inputs
+                document.querySelectorAll('input[name="pg_opt"]').forEach(el => el.disabled = true);
+            } else if (q.type === 'PG-Kompleks') {
+                const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+                let selectedArr = [];
+                checkedBoxes.forEach(cb => selectedArr.push(parseInt(cb.value)));
+                userAnswers[currentIndex] = selectedArr;
+                
+                let correctArr = q.correctAnswers;
+                let isMatch = selectedArr.length === correctArr.length && selectedArr.every(v => correctArr.includes(v));
+                if (isMatch) {
+                    earned = q.score;
+                }
+                document.querySelectorAll('input[type="checkbox"]').forEach(el => el.disabled = true);
+            } else if (q.type === 'Kprime') {
+                userAnswers[currentIndex] = {...tempKprimeAns};
+                let subCorrect = 0;
+                let totalSubs = q.subQuestions.length;
+                q.subQuestions.forEach((sub, sIdx) => {
+                    if (tempKprimeAns[sIdx] === sub.answer) subCorrect++;
+                });
+                earned = (subCorrect / totalSubs) * q.score;
+                // Disable kprime buttons
+                document.querySelectorAll('#options-container button').forEach(b => b.disabled = true);
+            }
+
+            runningScore += earned;
+            isAnsweredCurrent = true;
+
+            // Show explanation
+            document.getElementById('explanation-text').innerText = q.explanation;
+            document.getElementById('explanation-box').classList.remove('hidden');
+
+            const btnNext = document.getElementById('btn-next');
+            btnNext.innerText = currentIndex === questions.length - 1 ? 'Lihat Hasil Akhir ⚡' : 'Soal Selanjutnya &rarr;';
+        }
+
+        function showFinalResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+            
+            // Calculate breakdown scores
+            let pgEarned = 0;
+            let kompEarned = 0;
+            let kprimeEarned = 0;
+
+            questions.forEach((q, idx) => {
+                let ans = userAnswers[idx];
+                if (q.type === 'PG') {
+                    if (ans === q.answer) pgEarned += q.score;
+                } else if (q.type === 'PG-Kompleks') {
+                    if (ans && Array.isArray(ans)) {
+                        let match = ans.length === q.correctAnswers.length && ans.every(v => q.correctAnswers.includes(v));
+                        if (match) kompEarned += q.score;
+                    }
+                } else if (q.type === 'Kprime') {
+                    if (ans && typeof ans === 'object') {
+                        let subC = 0;
+                        q.subQuestions.forEach((sub, s) => {
+                            if (ans[s] === sub.answer) subC++;
+                        });
+                        kprimeEarned += (subC / q.subQuestions.length) * q.score;
+                    }
+                }
+            });
+
+            const total = pgEarned + kompEarned + kprimeEarned;
+            document.getElementById('final-score-val').innerText = total.toFixed(2);
+            document.getElementById('res-pg').innerText = `${pgEarned.toFixed(2)} / 40.0`;
+            document.getElementById('res-kompleks').innerText = `${kompEarned.toFixed(2)} / 30.0`;
+            document.getElementById('res-kprime').innerText = `${kprimeEarned.toFixed(2)} / 30.0`;
+        }
+    </script>
+</body>
+</html>
